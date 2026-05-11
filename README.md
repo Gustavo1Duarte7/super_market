@@ -22,6 +22,7 @@ Como estudante de **Data Science e Direito Digital**, utilizei este projeto para
 * **Mix de Produtos**: *Vegetables* e *Dairy* são as categorias mais fortes. Bebidas apresentam oportunidade para criação de combos.
 * **Fidelização**: Aproximadamente 53% dos clientes são Membros, indicando uma base fiel com espaço para crescimento.
 * **Meios de Pagamento**: O dinheiro em espécie (Cash) ainda é o método predominante, seguido de perto por pagamentos móveis.
+
 📎 Contato
 Linkedin: https://www.linkedin.com/in/gustavo-duarte-212b31355/
 

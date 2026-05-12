@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Dashboard de Inteligência de Mercado</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f4f7f6; margin: 0; padding: 20px; }
+        .header { background: #2c3e50; color: white; padding: 15px; border-radius: 8px; text-align: center; margin-bottom: 20px; }
+        .kpi-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px; margin-bottom: 20px; }
+        .kpi-card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); text-align: center; }
+        .kpi-value { font-size: 24px; font-weight: bold; color: #2980b9; }
+        .charts-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .chart-container { background: white; padding: 15px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .footer-note { margin-top: 30px; font-size: 12px; color: #7f8c8d; border-top: 1px solid #ddd; padding-top: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <h1>📊 Relatório de Performance: Supermercado</h1>
+    <p>Análise de Varejo & Inteligência de Dados</p>
+</div>
+
+<div class="kpi-container">
+    <div class="kpi-card">
+        <div>Faturamento Total</div>
+        <div class="kpi-value">R$ 41.774,88</div> </div>
+    <div class="kpi-card">
+        <div>Ticket Médio</div>
+        <div class="kpi-value">R$ 278,50</div> </div>
+    <div class="kpi-card">
+        <div>Total de Vendas</div>
+        <div class="kpi-value">150</div> </div>
+    <div class="kpi-card">
+        <div>Taxa de Fidelidade</div>
+        <div class="kpi-value">53,3%</div> </div>
+</div>
+
+<div class="charts-grid">
+    <div class="chart-container">
+        <canvas id="categoryChart"></canvas>
+    </div>
+    <div class="chart-container">
+        <canvas id="paymentChart"></canvas>
+    </div>
+    <div class="chart-container" style="grid-column: span 2;">
+        <canvas id="timeSeriesChart"></canvas>
+    </div>
+</div>
+
+<div class="footer-note">
+    <strong>Nota de Governança (Direito Digital):</strong> Dados anonimizados para proteção de privacidade. 
+    Tratamento de nulos via moda estatística aplicado nas colunas Gênero e Tipo de Cliente.
+</div>
+
+<script>
+    // Gráfico de Categorias (Performance)
+    new Chart(document.getElementById('categoryChart'), {
+        type: 'bar',
+        data: {
+            labels: ['Vegetais', 'Laticínios', 'Petiscos', 'Frutas', 'Padaria', 'Bebidas'],
+            datasets: [{
+                label: 'Faturamento por Categoria (R$)',
+                data: [8800, 8500, 7800, 6200, 5400, 5074], // Valores aproximados do seu CSV
+                backgroundColor: '#3498db'
+            }]
+        }
+    });
+
+    // Gráfico de Pagamentos (Comportamento)
+    new Chart(document.getElementById('paymentChart'), {
+        type: 'doughnut',
+        data: {
+            labels: ['Dinheiro', 'Cartão de Crédito', 'Mobile Payment'],
+            datasets: [{
+                data: [57, 46, 47],
+                backgroundColor: ['#2ecc71', '#e74c3c', '#f1c40f']
+            }]
+        },
+        options: { plugins: { title: { display: true, text: 'Distribuição de Métodos de Pagamento' } } }
+    });
+
+    // Gráfico de Tendência Temporal
+    new Chart(document.getElementById('timeSeriesChart'), {
+        type: 'line',
+        data: {
+            labels: ['01/03', '05/03', '10/03', '15/03', '20/03', '25/03', '30/03'],
+            datasets: [{
+                label: 'Volume de Vendas Diário',
+                data: [2416, 1254, 1212, 1212, 2150, 1400, 2300],
+                borderColor: '#2c3e50',
+                fill: false,
+                tension: 0.1
+            }]
+        }
+    });
+</script>
+
+</body>
+</html>
